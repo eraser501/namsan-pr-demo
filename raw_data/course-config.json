@@ -1,0 +1,177 @@
+{
+  "courseId": "namsan-south-loop",
+  "title": "남산 업힐 PR 메이커",
+  "subtitle": "남산 약수터 삼거리 → 정상 05번 버스정류장",
+  "fitFile": "raw_data/21039902163_ACTIVITY.fit",
+  "crop": {
+    "startLat": 37.55165,
+    "startLon": 127.000313,
+    "endLat": 37.551133,
+    "endLon": 126.990547
+  },
+  "towerGps": {
+    "lat": 37.55117,
+    "lon": 126.98823,
+    "baseAltitude": 243,
+    "height": 236.7
+  },
+  "resampleStepMeters": 10,
+  "altitudeSmoothingWindow": 7,
+  "sectors": [
+    {
+      "id": "sector-1",
+      "name": "SECTOR 1 · 초입 성벽 오르막",
+      "startDistance": 0,
+      "endDistance": 520,
+      "accent": "#22c55e"
+    },
+    {
+      "id": "sector-2",
+      "name": "SECTOR 2 · 남측 전망대 크루즈",
+      "startDistance": 520,
+      "endDistance": 1080,
+      "accent": "#eab308"
+    },
+    {
+      "id": "sector-3",
+      "name": "SECTOR 3 · 남산타워 뷰 & 급경사 성벽",
+      "startDistance": 1080,
+      "endDistance": 1760,
+      "accent": "#f97316"
+    },
+    {
+      "id": "sector-4",
+      "name": "SECTOR 4 · 정상 성벽 & 피니시 스프린트",
+      "startDistance": 1760,
+      "endDistance": 2100,
+      "accent": "#ec4899"
+    }
+  ],
+  "environmentZones": {
+    "stoneWallLeft": [
+      [150, 380],
+      [1460, 1740],
+      [1760, 1995]
+    ],
+    "overlookVistaLeft": [
+      [680, 1020],
+      [1140, 1440]
+    ],
+    "woodenDeckRight": [
+      [1760, 2060]
+    ],
+    "cherryBlossomClusters": [
+      [40, 220],
+      [420, 660],
+      [920, 1180],
+      [1360, 1580],
+      [1800, 2030]
+    ],
+    "forsythiaZones": [
+      [120, 440],
+      [740, 960],
+      [1720, 1940]
+    ]
+  },
+  "landmarks": [
+    {
+      "id": "lm-1",
+      "order": 1,
+      "title": "남산 약수터 삼거리 (출발)",
+      "subtitle": "남산공원길 업힐 스타트 지점",
+      "distance": 15,
+      "side": "left",
+      "sourceFile": "남산시작점_1.png",
+      "publicFile": "snapshot-1.png",
+      "tag": "START"
+    },
+    {
+      "id": "lm-2",
+      "order": 2,
+      "title": "초입 한양도성 돌담성벽",
+      "subtitle": "왼편 개나리와 성벽을 끼고 오르는 첫 오르막",
+      "distance": 240,
+      "side": "left",
+      "sourceFile": "남산_초입_2png.png",
+      "publicFile": "snapshot-2.png",
+      "tag": "성벽 구간"
+    },
+    {
+      "id": "lm-3",
+      "order": 3,
+      "title": "초중반 숲길 우커브",
+      "subtitle": "5~6월 신록과 벚꽃 터널이 이어지는 구간",
+      "distance": 510,
+      "side": "left",
+      "sourceFile": "남산_초중반_3png.png",
+      "publicFile": "snapshot-3.png",
+      "tag": "숲길 커브"
+    },
+    {
+      "id": "lm-4",
+      "order": 4,
+      "title": "중반 남측 전망대 데크",
+      "subtitle": "왼쪽 아래로 한강과 서울 도심 전망이 탁 트이는 구간",
+      "distance": 770,
+      "side": "left",
+      "sourceFile": "남산_중반_4.png",
+      "publicFile": "snapshot-4.png",
+      "tag": "서울 전망"
+    },
+    {
+      "id": "lm-5",
+      "order": 5,
+      "title": "중반2 돌담 옹벽 & 갈림길",
+      "subtitle": "남측 헤어핀 진입 직전 페이스 조절 구간",
+      "distance": 980,
+      "side": "right",
+      "sourceFile": "남산_중반2_5.png",
+      "publicFile": "snapshot-5.png",
+      "tag": "헤어핀 전"
+    },
+    {
+      "id": "lm-6",
+      "order": 6,
+      "title": "중후반 남측순환로 파노라마",
+      "subtitle": "왼쪽 아래 도심 절경과 저 멀리 남산타워가 보이기 시작",
+      "distance": 1240,
+      "side": "left",
+      "sourceFile": "남산_중후반_6.png",
+      "publicFile": "snapshot-6.png",
+      "tag": "타워 조망"
+    },
+    {
+      "id": "lm-7",
+      "order": 7,
+      "title": "중후반2 급경사 성벽 커브",
+      "subtitle": "9%대 승부처! 왼편 돌담성벽 너머로 선명해진 남산타워",
+      "distance": 1570,
+      "side": "left",
+      "sourceFile": "남산_중후반2_7.png",
+      "publicFile": "snapshot-7.png",
+      "tag": "9% 성벽"
+    },
+    {
+      "id": "lm-8",
+      "order": 8,
+      "title": "중후반3 정상 직전 돌담성벽길",
+      "subtitle": "급경사 돌파 후 얕은 오르막, 마지막 스프린트 준비!",
+      "distance": 1860,
+      "side": "left",
+      "sourceFile": "남산_중후반3_8.png",
+      "publicFile": "snapshot-8.png",
+      "tag": "성벽 스프린트"
+    },
+    {
+      "id": "lm-9",
+      "order": 9,
+      "title": "정상 05번 버스정류장 (피니시)",
+      "subtitle": "정면으로 우뚝 솟은 N서울타워 아래 남산 업힐 완주!",
+      "distance": 2035,
+      "side": "right",
+      "sourceFile": "남산_종료_9.png",
+      "publicFile": "snapshot-9.png",
+      "tag": "FINISH"
+    }
+  ]
+}
