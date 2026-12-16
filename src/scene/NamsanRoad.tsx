@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { CourseData } from '../types/course';
 import { isDistanceInZones, sampleCourseAtDistance } from '../engine/physics';
+import { createCelToonMaterial } from './toonMaterials';
 
 interface NamsanRoadProps {
   course: CourseData;
@@ -128,11 +129,46 @@ export function NamsanRoad({ course }: NamsanRoadProps) {
   const fencePostRef = useRef<THREE.InstancedMesh>(null);
   const fenceRailRef = useRef<THREE.InstancedMesh>(null);
   const wallBlockRef = useRef<THREE.InstancedMesh>(null);
+  const wallBlockOutlineRef = useRef<THREE.InstancedMesh>(null);
   const wallMerlonRef = useRef<THREE.InstancedMesh>(null);
+  const wallMerlonOutlineRef = useRef<THREE.InstancedMesh>(null);
   const rightDeckRef = useRef<THREE.InstancedMesh>(null);
 
   const roadTexture = useMemo(() => createRoadTexture(), []);
   const stoneWallTexture = useMemo(() => createStoneWallTexture(), []);
+  const celMats = useMemo(
+    () => ({
+      hillGrass: createCelToonMaterial({
+        color: '#529446',
+        side: THREE.DoubleSide,
+        rimColor: '#e9fcc5',
+        rimStrength: 0.16,
+      }),
+      valleyGrass: createCelToonMaterial({
+        color: '#43823e',
+        side: THREE.DoubleSide,
+        rimColor: '#d4f5b8',
+        rimStrength: 0.14,
+      }),
+      woodPost: createCelToonMaterial({ color: '#6e513b', rimColor: '#ffdcb0', rimStrength: 0.25 }),
+      woodRail: createCelToonMaterial({ color: '#826147', rimColor: '#ffdcb0', rimStrength: 0.28 }),
+      wallBlock: createCelToonMaterial({
+        map: stoneWallTexture,
+        color: '#e5eaef',
+        rimColor: '#ffe1b5',
+        rimStrength: 0.34,
+      }),
+      wallMerlon: createCelToonMaterial({
+        map: stoneWallTexture,
+        color: '#d2d8e0',
+        rimColor: '#ffe1b5',
+        rimStrength: 0.38,
+      }),
+      wallOutline: new THREE.MeshBasicMaterial({ color: '#141c29', side: THREE.BackSide }),
+      deckWood: createCelToonMaterial({ color: '#a37855', rimColor: '#ffe3bd', rimStrength: 0.26 }),
+    }),
+    [stoneWallTexture]
+  );
   const startSignTex = useMemo(
     () => createSignTexture('NAMSAN PR START', '남산 약수터 삼거리 · 2.06km', '#0f172a', '#22c55e'),
     []
@@ -321,9 +357,17 @@ export function NamsanRoad({ course }: NamsanRoadProps) {
       wallTransforms.blocks.forEach((m, i) => wallBlockRef.current!.setMatrixAt(i, m));
       wallBlockRef.current.instanceMatrix.needsUpdate = true;
     }
+    if (wallBlockOutlineRef.current) {
+      wallTransforms.blocks.forEach((m, i) => wallBlockOutlineRef.current!.setMatrixAt(i, m));
+      wallBlockOutlineRef.current.instanceMatrix.needsUpdate = true;
+    }
     if (wallMerlonRef.current) {
       wallTransforms.merlons.forEach((m, i) => wallMerlonRef.current!.setMatrixAt(i, m));
       wallMerlonRef.current.instanceMatrix.needsUpdate = true;
+    }
+    if (wallMerlonOutlineRef.current) {
+      wallTransforms.merlons.forEach((m, i) => wallMerlonOutlineRef.current!.setMatrixAt(i, m));
+      wallMerlonOutlineRef.current.instanceMatrix.needsUpdate = true;
     }
     if (rightDeckRef.current) {
       deckTransforms.forEach((m, i) => rightDeckRef.current!.setMatrixAt(i, m));
@@ -353,47 +397,66 @@ export function NamsanRoad({ course }: NamsanRoadProps) {
         />
       </mesh>
 
-      {/* Lush May-June Grass & Moss Terrain Skirts */}
-      <mesh geometry={hillSkirtGeom} receiveShadow>
-        <meshToonMaterial color="#4e8c45" side={THREE.DoubleSide} />
-      </mesh>
-      <mesh geometry={valleySkirtGeom} receiveShadow>
-        <meshToonMaterial color="#427b3d" side={THREE.DoubleSide} />
-      </mesh>
+      {/* Lush May-June Grass & Moss Terrain Skirts (Cel-Shaded) */}
+      <mesh geometry={hillSkirtGeom} material={celMats.hillGrass} receiveShadow />
+      <mesh geometry={valleySkirtGeom} material={celMats.valleyGrass} receiveShadow />
 
-      {/* Left Wooden Park Fence */}
-      <instancedMesh ref={fencePostRef} args={[undefined, undefined, fenceTransforms.posts.length]}>
+      {/* Left Wooden Park Fence (Cel-Shaded) */}
+      <instancedMesh
+        ref={fencePostRef}
+        args={[undefined, undefined, fenceTransforms.posts.length]}
+        material={celMats.woodPost}
+      >
         <boxGeometry args={[0.14, 1.1, 0.14]} />
-        <meshToonMaterial color="#6e513b" />
       </instancedMesh>
-      <instancedMesh ref={fenceRailRef} args={[undefined, undefined, fenceTransforms.rails.length]}>
+      <instancedMesh
+        ref={fenceRailRef}
+        args={[undefined, undefined, fenceTransforms.rails.length]}
+        material={celMats.woodRail}
+      >
         <boxGeometry args={[0.1, 0.12, 4.15]} />
-        <meshToonMaterial color="#7d5d44" />
       </instancedMesh>
 
-      {/* 한양도성 돌담성벽 (Seoul City Wall Stone Ramparts & Merlons) */}
+      {/* 한양도성 돌담성벽 (Cel-Shaded Stone Ramparts & Merlons + Crisp Cartoon Outlines!) */}
       <instancedMesh
         ref={wallBlockRef}
         args={[undefined, undefined, wallTransforms.blocks.length]}
+        material={celMats.wallBlock}
         castShadow
         receiveShadow
       >
         <boxGeometry args={[1.45, 2.2, 3.25]} />
-        <meshStandardMaterial map={stoneWallTexture} roughness={0.92} />
+      </instancedMesh>
+      <instancedMesh
+        ref={wallBlockOutlineRef}
+        args={[undefined, undefined, wallTransforms.blocks.length]}
+        material={celMats.wallOutline}
+      >
+        <boxGeometry args={[1.56, 2.31, 3.31]} />
       </instancedMesh>
       <instancedMesh
         ref={wallMerlonRef}
         args={[undefined, undefined, wallTransforms.merlons.length]}
+        material={celMats.wallMerlon}
         castShadow
       >
         <boxGeometry args={[1.15, 0.85, 2.3]} />
-        <meshStandardMaterial map={stoneWallTexture} color="#d5dadf" roughness={0.92} />
+      </instancedMesh>
+      <instancedMesh
+        ref={wallMerlonOutlineRef}
+        args={[undefined, undefined, wallTransforms.merlons.length]}
+        material={celMats.wallOutline}
+      >
+        <boxGeometry args={[1.26, 0.96, 2.4]} />
       </instancedMesh>
 
       {/* Summit Right Wooden Deck Boardwalk (Snapshot 8) */}
-      <instancedMesh ref={rightDeckRef} args={[undefined, undefined, deckTransforms.length]}>
+      <instancedMesh
+        ref={rightDeckRef}
+        args={[undefined, undefined, deckTransforms.length]}
+        material={celMats.deckWood}
+      >
         <boxGeometry args={[2.2, 0.2, 3.55]} />
-        <meshToonMaterial color="#9b7251" />
       </instancedMesh>
 
       {/* Start Gate Arch & Crosswalk (Snapshot 1) */}

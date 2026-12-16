@@ -167,16 +167,18 @@ function SceneController({ course }: SceneControllerProps) {
       />
       <fogExp2 attach="fog" args={['#cfe8f7', 0.00072]} />
 
-      {/* Warm Sunlight + Fresh Spring Forest Bounce Lighting */}
-      <hemisphereLight args={['#b8e4ff', '#4b7b44', 1.15]} />
+      {/* Warm Sunlight + Golden Back Rim Light + Fresh Spring Forest Bounce Lighting */}
+      <hemisphereLight args={['#c2e9ff', '#4b7b44', 1.05]} />
       <directionalLight
         position={[120, 220, -60]}
-        intensity={1.65}
-        color="#fff6e0"
+        intensity={1.75}
+        color="#fff5d6"
         castShadow
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
       />
+      {/* Warm golden backlight rim light for anime cel-shading separation */}
+      <directionalLight position={[-140, 95, 160]} intensity={0.75} color="#ffcf8c" />
 
       <NamsanRoad course={course} />
       <NamsanScenery course={course} />
